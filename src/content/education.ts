@@ -1,6 +1,6 @@
 export const education = [
   {
-    "qualification": "Master’s · Artificial Intelligence & Machine Learning",
+    "qualification": "Master’s · Artificial Intelligence & Machine Learning, specialization in computer vision",
     "institution": "University of Michigan–Dearborn",
     "period": "2022–2025"
   },

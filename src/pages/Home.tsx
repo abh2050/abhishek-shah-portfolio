@@ -27,7 +27,7 @@ export default function Home() {
     <div className="credentials"><div className="shell"><dl>
       <div><dt>Since 2012</dt><dd>Process engineering to AI infrastructure</dd></div>
       <div><dt>Intel · SSOE · BMW</dt><dd>AI infrastructure and enterprise AI platforms</dd></div>
-      <div><dt>Two master’s degrees</dt><dd>AI &amp; ML · Engineering management</dd></div>
+      <div><dt>Master’s in AI</dt><dd>Specialization in computer vision</dd></div>
       <div><dt>PMP</dt><dd>Project Management Professional</dd></div>
     </dl></div></div>
     <section className="section shell work-section" id="work" tabIndex={-1}><div className="section-heading"><div><p className="eyebrow">01 / Selected work</p><h2>Built. Measured.<br/><span className="serif">Open to inspection.</span></h2></div><p>Nine independent systems with full case studies.<br/>Each one shows the architecture, the recorded<br/>results, and what those results do not prove.</p></div>
