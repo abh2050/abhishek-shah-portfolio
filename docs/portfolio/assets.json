@@ -1,5 +1,227 @@
 [
   {
+    "id": "hetero-latency",
+    "project": "heterogeneous-llm-inference-on-aws",
+    "sourceRepository": "abhishek-shah-portfolio",
+    "sourceSha": null,
+    "sourcePath": "assets/generated/figures/hetero-latency.png",
+    "sourceUrl": null,
+    "rights": "Original chart rendered by scripts/render-figures.mjs from the result files in heterogeneous-llm-inference-on-aws at the pinned commit.",
+    "attribution": "Source: Abhishek Shah / heterogeneous-llm-inference-on-aws",
+    "alt": "Chat p99 time to first token: 91 ms alone, 24.7 s with RAG on the same GPU, and 289 ms with RAG routed to the CPU.",
+    "caption": "Chat latency in the three recorded runs, drawn for this page from the benchmark files. The horizontal scale is logarithmic, and each condition ran once.",
+    "sourceHash": "f242a5ea7d83286b80e3c799894d9158c3f5bc24442e02f73bf7b2aa79c0da66",
+    "outputs": [
+      {
+        "path": "images/projects/heterogeneous-llm-inference-on-aws/hetero-latency-card.webp",
+        "width": 780,
+        "height": 366,
+        "format": "webp",
+        "bytes": 19894,
+        "sha256": "ac34fbe27e5ba2c13004babc285c14e7b4fbfac8af943f4eaf05f411f77f81a2"
+      },
+      {
+        "path": "images/projects/heterogeneous-llm-inference-on-aws/hetero-latency-full.webp",
+        "width": 1920,
+        "height": 900,
+        "format": "webp",
+        "bytes": 75348,
+        "sha256": "b9e5f46d4f8b23c1d8f06d24a57cd0fa908d634721bcb6f2ed8696327f22ab7f"
+      }
+    ],
+    "processing": "EXIF orientation applied; proportional resize, no crop; WebP quality 85/92; source pixels otherwise unchanged.",
+    "usage": [
+      "project card",
+      "case study",
+      "full-size viewer"
+    ]
+  },
+  {
+    "id": "hetero-atlas",
+    "project": "heterogeneous-llm-inference-on-aws",
+    "sourceRepository": "heterogeneous-llm-inference-on-aws",
+    "sourceSha": "dbf21da8832c3329d0346479e5c1b139d4130ca0",
+    "sourcePath": "app/docs/preview.jpg",
+    "sourceUrl": "https://raw.githubusercontent.com/abh2050/heterogeneous-llm-inference-on-aws/dbf21da8832c3329d0346479e5c1b139d4130ca0/app/docs/preview.jpg",
+    "rights": "Original project artifact by Abhishek Shah; reused for the owner’s portfolio. No standalone repository asset license found.",
+    "attribution": "Source: Abhishek Shah / heterogeneous-llm-inference-on-aws",
+    "alt": "Inference Atlas planner comparing serving configurations by latency, capacity, and hourly cost.",
+    "caption": "Inference Atlas, the capacity planner built from this work. The values on screen are estimates that need a benchmark to confirm them.",
+    "sourceHash": "334a13e8881bc256e5ef18ec8f7e3af14464bcacd327321ce080fbdd62086198",
+    "outputs": [
+      {
+        "path": "images/projects/heterogeneous-llm-inference-on-aws/hetero-atlas-card.webp",
+        "width": 780,
+        "height": 388,
+        "format": "webp",
+        "bytes": 18098,
+        "sha256": "2e4033eed524455daa9adf2de5193664d5854a0515df2409175695d74bfba56b"
+      },
+      {
+        "path": "images/projects/heterogeneous-llm-inference-on-aws/hetero-atlas-full.webp",
+        "width": 1680,
+        "height": 836,
+        "format": "webp",
+        "bytes": 81936,
+        "sha256": "0750227e71f3b35604008472c214afc69311b0124066f3e30a190c8074fdc5d9"
+      }
+    ],
+    "processing": "EXIF orientation applied; proportional resize, no crop; WebP quality 85/92; source pixels otherwise unchanged.",
+    "usage": [
+      "project card",
+      "case study",
+      "full-size viewer"
+    ]
+  },
+  {
+    "id": "xeon-capacity",
+    "project": "private-inference-on-intel",
+    "sourceRepository": "private-inference-on-intel",
+    "sourceSha": "4482fd63b7a936302c0c4463bcea2ed832d5c022",
+    "sourcePath": "docs/preview-capacity.png",
+    "sourceUrl": "https://raw.githubusercontent.com/abh2050/private-inference-on-intel/4482fd63b7a936302c0c4463bcea2ed832d5c022/docs/preview-capacity.png",
+    "rights": "Original project artifact by Abhishek Shah; reused for the owner’s portfolio. No standalone repository asset license found.",
+    "attribution": "Source: Abhishek Shah / private-inference-on-intel",
+    "alt": "Output throughput and p95 time to first token against concurrent users, with AMX on, AMX off, and a 3B model.",
+    "caption": "Recorded capacity sweep on 8 Xeon cores. The shaded area misses the 2 second target.",
+    "sourceHash": "f3e4da4a378d5e6b57d2304c6ede0d8e529e726c4343ea98fe0a3937ed5d43cc",
+    "outputs": [
+      {
+        "path": "images/projects/private-inference-on-intel/xeon-capacity-card.webp",
+        "width": 780,
+        "height": 312,
+        "format": "webp",
+        "bytes": 16108,
+        "sha256": "7899c089f51df5710e030cb0c7ba0fa0c76726f2b380ae71d5e477a47385a3ff"
+      },
+      {
+        "path": "images/projects/private-inference-on-intel/xeon-capacity-full.webp",
+        "width": 1100,
+        "height": 440,
+        "format": "webp",
+        "bytes": 32108,
+        "sha256": "0b8c1cb65cdaa5bb4cd5b5dfc24da8d53c074195f10b32518aa7a7e2b2c3175e"
+      }
+    ],
+    "processing": "EXIF orientation applied; proportional resize, no crop; WebP quality 85/92; source pixels otherwise unchanged.",
+    "usage": [
+      "project card",
+      "case study",
+      "full-size viewer"
+    ]
+  },
+  {
+    "id": "xeon-architecture",
+    "project": "private-inference-on-intel",
+    "sourceRepository": "private-inference-on-intel",
+    "sourceSha": "4482fd63b7a936302c0c4463bcea2ed832d5c022",
+    "sourcePath": "docs/architecture.png",
+    "sourceUrl": "https://raw.githubusercontent.com/abh2050/private-inference-on-intel/4482fd63b7a936302c0c4463bcea2ed832d5c022/docs/architecture.png",
+    "rights": "Original project artifact by Abhishek Shah; reused for the owner’s portfolio. No standalone repository asset license found.",
+    "attribution": "Source: Abhishek Shah / private-inference-on-intel",
+    "alt": "Single Xeon server running Kubernetes, with an identity check, model routing, and a vLLM pod pinned to 8 cores.",
+    "caption": "Architecture of the benchmark deployment. The server was deleted after the run.",
+    "sourceHash": "ae29cba44508515dfb9789c1070ead40726d705516a4a6686b64733b27498e5c",
+    "outputs": [
+      {
+        "path": "images/projects/private-inference-on-intel/xeon-architecture-card.webp",
+        "width": 780,
+        "height": 499,
+        "format": "webp",
+        "bytes": 44056,
+        "sha256": "d7d2d844aebe95181725254d611659a555636b71f75d53a3628df658633a2a7f"
+      },
+      {
+        "path": "images/projects/private-inference-on-intel/xeon-architecture-full.webp",
+        "width": 1920,
+        "height": 1229,
+        "format": "webp",
+        "bytes": 204258,
+        "sha256": "c2f2f961339252468ae1650d6c06ed5646d44e9edaea29f537ed6fc4708834ea"
+      }
+    ],
+    "processing": "EXIF orientation applied; proportional resize, no crop; WebP quality 85/92; source pixels otherwise unchanged.",
+    "usage": [
+      "project card",
+      "case study",
+      "full-size viewer"
+    ]
+  },
+  {
+    "id": "cp-release",
+    "project": "enterprise-ai-control-plane",
+    "sourceRepository": "enterprise-ai-control-plane",
+    "sourceSha": "015f0b97cc5eac907eaa7b851e30220bceec6807",
+    "sourcePath": "assets/web/screens/triage-release.webp",
+    "sourceUrl": "https://raw.githubusercontent.com/abh2050/enterprise-ai-control-plane/015f0b97cc5eac907eaa7b851e30220bceec6807/assets/web/screens/triage-release.webp",
+    "rights": "Original project artifact by Abhishek Shah; reused for the owner’s portfolio. No standalone repository asset license found.",
+    "attribution": "Source: Abhishek Shah / enterprise-ai-control-plane",
+    "alt": "Release screen listing each gate with its threshold, observed value, and result, and the decision to withhold.",
+    "caption": "Application screenshot of the recorded release decision. The candidate model passed 5 of 10 gates.",
+    "sourceHash": "b6e122e4f86d1513d67577b01688fea3185daa7e6d084123fade11b84ab89a96",
+    "outputs": [
+      {
+        "path": "images/projects/enterprise-ai-control-plane/cp-release-card.webp",
+        "width": 780,
+        "height": 439,
+        "format": "webp",
+        "bytes": 24602,
+        "sha256": "7ae3d9be07dcc9f9ef9d9ed38b6ba3fcf81d192c7e54b9d31d44750f1ea28c0b"
+      },
+      {
+        "path": "images/projects/enterprise-ai-control-plane/cp-release-full.webp",
+        "width": 1600,
+        "height": 900,
+        "format": "webp",
+        "bytes": 86220,
+        "sha256": "1a1e54d694dff8ef6d02d6162ddc069a4df42c1fbb8f27bbbcbdee1c9c7123cc"
+      }
+    ],
+    "processing": "EXIF orientation applied; proportional resize, no crop; WebP quality 85/92; source pixels otherwise unchanged.",
+    "usage": [
+      "project card",
+      "case study",
+      "full-size viewer"
+    ]
+  },
+  {
+    "id": "cp-system",
+    "project": "enterprise-ai-control-plane",
+    "sourceRepository": "enterprise-ai-control-plane",
+    "sourceSha": "015f0b97cc5eac907eaa7b851e30220bceec6807",
+    "sourcePath": "docs/diagrams/01_system_overview.png",
+    "sourceUrl": "https://raw.githubusercontent.com/abh2050/enterprise-ai-control-plane/015f0b97cc5eac907eaa7b851e30220bceec6807/docs/diagrams/01_system_overview.png",
+    "rights": "Original project artifact by Abhishek Shah; reused for the owner’s portfolio. No standalone repository asset license found.",
+    "attribution": "Source: Abhishek Shah / enterprise-ai-control-plane",
+    "alt": "Google Cloud architecture with an identity proxy, Cloud Run service and jobs, Firestore, BigQuery, and Vertex AI.",
+    "caption": "System overview of the recorded Google Cloud deployment, which has since been torn down.",
+    "sourceHash": "eeb3cff320b87e828c1b925f3a3ee3879924488d939fc171ed47da24f92409e5",
+    "outputs": [
+      {
+        "path": "images/projects/enterprise-ai-control-plane/cp-system-card.webp",
+        "width": 780,
+        "height": 491,
+        "format": "webp",
+        "bytes": 15626,
+        "sha256": "8cbd4ea8cbbae110767a1e589c46427df06e7d14c369e11ad75481ad0745c012"
+      },
+      {
+        "path": "images/projects/enterprise-ai-control-plane/cp-system-full.webp",
+        "width": 1920,
+        "height": 1209,
+        "format": "webp",
+        "bytes": 79100,
+        "sha256": "6f1f70ad840c03e15d2ce7208b9a1c610d6be211db38c3e9d87a476669be99a5"
+      }
+    ],
+    "processing": "EXIF orientation applied; proportional resize, no crop; WebP quality 85/92; source pixels otherwise unchanged.",
+    "usage": [
+      "project card",
+      "case study",
+      "full-size viewer"
+    ]
+  },
+  {
     "id": "rag-system",
     "project": "enterprise-rag-aws",
     "sourceRepository": "enterprise-rag-aws",
@@ -485,10 +707,10 @@
     "sourceSha": null,
     "sourcePath": "scripts/social-card.mjs",
     "sourceUrl": null,
-    "sourceHash": "66bccdc1c1ec0032a1cf13a67aa87a677f5e24ab1faa1ceec520f60a6021692e",
+    "sourceHash": "65191fd4c7e9b3c12b824245285a1e62a760d44a724d3dc7fa952f4cae6937e9",
     "rights": "Original portfolio typography/layout. Social card includes owner-authorized portrait and source artifacts; input provenance retained in assets.json.",
     "attribution": "Abhishek Shah",
-    "alt": "Abhishek Shah, AI Architect & Technical Program Manager, portrait and project evidence.",
+    "alt": "Abhishek Shah, AI Inference & Accelerated Computing, portrait and project evidence.",
     "caption": "Portfolio identity",
     "usage": [
       "social sharing"
@@ -496,8 +718,8 @@
     "processing": "Social card is a browser-rendered typographic layout; favicon is static text SVG. No retouching.",
     "inputs": [
       "portrait",
-      "rag-system",
-      "mlx-accuracy"
+      "hetero-latency",
+      "xeon-capacity"
     ],
     "outputs": [
       {
@@ -505,8 +727,8 @@
         "width": 1200,
         "height": 630,
         "format": "png",
-        "bytes": 110603,
-        "sha256": "bae7ab3c32a3bdd9eb21cca1f02799106342e10fe3e3d7a2103c718cb81e0f91"
+        "bytes": 109476,
+        "sha256": "cb3674006fa187f71869148fad1a02f1b805eba81d77d3b590eb68b58afd3bfc"
       }
     ]
   },

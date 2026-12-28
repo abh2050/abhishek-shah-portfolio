@@ -6,7 +6,7 @@ import { profile } from '../src/content/profile';
 test('homepage leads to selected work and provides working contact paths', async ({page})=>{
   await page.goto('./');
   await expect(page.getByRole('heading',{level:1})).toHaveText(profile.headline);
-  await expect(page.locator('.project-card')).toHaveCount(6);
+  await expect(page.locator('.project-card')).toHaveCount(projects.length);
   await page.getByRole('link',{name:'Explore selected work',exact:true}).click();
   await expect(page).toHaveURL(/section=work/);
   await expect(page.locator('#work')).toBeFocused();

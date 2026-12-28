@@ -1,6 +1,6 @@
 # Project research
 
-Six repositories were investigated at the commits below (checkouts kept outside the portfolio). Each case study links to evidence at that exact commit. Generated from `src/content/projects.ts` and `docs/portfolio/research-lock.json`.
+Nine repositories were investigated at the commits below (checkouts kept outside the portfolio). Each case study links to evidence at that exact commit. Generated from `src/content/projects.ts` and `docs/portfolio/research-lock.json`.
 
 | # | Project | Status label | Commit | License | Claims | Figures |
 |---|---|---|---|---|---|---|
@@ -214,3 +214,44 @@ Six repositories were investigated at the commits below (checkouts kept outside 
 - Training and evaluation memory figures are specific to the recorded Apple hardware and software.
 
 **Before production use.** Repeat across seeds, address class imbalance, measure uncertainty, and validate on a representative target dataset. Any clinical application would require a separate domain-specific evaluation and governance process.
+
+# Added 2026-12-27
+
+## Heterogeneous LLM Inference
+
+- **Status:** Recorded AWS experiment
+- **Repository:** https://github.com/abh2050/heterogeneous-llm-inference-on-aws at `dbf21da8832c`, no license declared
+- **Evidence:** [RUNLOG.md](https://github.com/abh2050/heterogeneous-llm-inference-on-aws/blob/dbf21da8832c3329d0346479e5c1b139d4130ca0/RUNLOG.md)
+- **Card finding:** Single run per condition on one small model. The CPU pool helped by isolating work. It was slower and cost more per token than the GPU.
+
+**Limitations (shown on the page)**
+- Each mixed traffic condition ran once, so the exact improvement needs repeated trials.
+- The routed run measured 112 ms p99 inter-token latency and missed the 100 ms target.
+- The router and both load generators shared a four vCPU host with the GPU server, which probably added delay.
+- CPU sweeps were short, so the CPU capacity figures are upper bounds.
+
+## Private Inference on Xeon
+
+- **Status:** Recorded cloud benchmark
+- **Repository:** https://github.com/abh2050/private-inference-on-intel at `4482fd63b7a9`, no license declared
+- **Evidence:** [results/2026-11-04-run1/summary.md](https://github.com/abh2050/private-inference-on-intel/blob/4482fd63b7a936302c0c4463bcea2ed832d5c022/results/2026-11-04-run1/summary.md)
+- **Card finding:** Independent benchmark with one run per configuration on a 0.6B model. Costs are estimates. I ran it in November 2026, before I joined Intel.
+
+**Limitations (shown on the page)**
+- The figures come from one server and one run per configuration, with 32 to 48 requests at each load level.
+- The load generator ran on the same server as the model.
+- The gateway used a self-signed certificate, and the client skipped verification by default.
+- Air-gapped installation and Intel accelerators were not tested.
+
+## Enterprise AI Control Plane
+
+- **Status:** Recorded Google Cloud deployment
+- **Repository:** https://github.com/abh2050/enterprise-ai-control-plane at `015f0b97cc5e`, no license declared
+- **Evidence:** [docs/release_recommendation.md](https://github.com/abh2050/enterprise-ai-control-plane/blob/015f0b97cc5eac907eaa7b851e30220bceec6807/docs/release_recommendation.md)
+- **Card finding:** Two LLM candidates were stopped by the gates and the simpler classifier stayed in place. The 40-app portfolio is synthetic. The cloud stack is torn down.
+
+**Limitations (shown on the page)**
+- The 40-app portfolio is synthetic, and the shadow traffic is simulated.
+- Every dollar value in the business case is an assumption.
+- One person labeled the risk cases and the drift cases.
+- The drift drill crossed its alert threshold by only 0.0006, so it says little about how reliable the monitoring is.

@@ -3,11 +3,17 @@ import fs from 'node:fs/promises';
 import crypto from 'node:crypto';
 import path from 'node:path';
 const sources = JSON.parse(await fs.readFile('docs/portfolio/asset-sources.json', 'utf8'));
+const previous = JSON.parse(await fs.readFile('docs/portfolio/assets.json', 'utf8'));
 const records = [];
 for (const s of sources) {
-  const response = await fetch(s.sourceUrl);
-  if (!response.ok) throw new Error(`${response.status} ${s.sourceUrl}`);
-  const input = Buffer.from(await response.arrayBuffer());
+  const kept = previous.find((r) => r.id === s.id && s.sourceUrl && r.sourceUrl === s.sourceUrl);
+  if (kept) { records.push({ ...kept, ...s }); continue; } // pinned source already prepared
+  let input;
+  if (s.sourceUrl) {
+    const response = await fetch(s.sourceUrl);
+    if (!response.ok) throw new Error(`${response.status} ${s.sourceUrl}`);
+    input = Buffer.from(await response.arrayBuffer());
+  } else input = await fs.readFile(s.sourcePath); // figure drawn in this repository
   const sourceHash = crypto.createHash('sha256').update(input).digest('hex');
   const base = `images/${s.id === 'portrait' ? 'profile' : `projects/${s.project}`}/${s.id}`;
   const outputs = [];

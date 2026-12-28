@@ -10,9 +10,11 @@ const FILL = 0.72; // share of the square the trimmed object may occupy
 
 const sha = (bytes) => crypto.createHash('sha256').update(bytes).digest('hex');
 const entries = JSON.parse(await fs.readFile(MANIFEST, 'utf8'));
+const published = async (entry) => entry.output && entry.sourceHash === sha(await fs.readFile(entry.file)) && sha(await fs.readFile(`public/${entry.output.path}`).catch(() => '')) === entry.output.sha256;
 await fs.mkdir('public/images/icons', { recursive: true });
 
 for (const entry of entries) {
+  if (await published(entry)) continue; // unchanged source, leave the shipped file alone
   const input = await fs.readFile(entry.file);
   // Snap the model's near-white backdrop to pure white so it disappears under mix-blend-mode: multiply.
   const { data, info } = await sharp(input).flatten({ background: '#ffffff' }).raw().toBuffer({ resolveWithObject: true });
@@ -31,7 +33,9 @@ for (const entry of entries) {
   const bytes = await fs.readFile(`public/${path}`);
   Object.assign(entry, {
     sourceHash: sha(input),
-    rights: 'Generated for the owner with Recraft V4.1 via the Higgsfield API; illustrative icon, not a project artifact.',
+    rights: entry.model.startsWith('recraft')
+      ? 'Generated for the owner with Recraft V4.1 via the Higgsfield API; illustrative icon, not a project artifact.'
+      : 'Original render from scripts/render-icons.mjs; illustrative icon, not a project artifact.',
     processing: `Near-white backdrop (>236) snapped to white, trimmed white margin, fitted to ${Math.round(FILL * 100)}% of a ${SIZE}px white square, WebP quality 84.`,
     output: { path, width: SIZE, height: SIZE, format: 'webp', bytes: bytes.length, sha256: sha(bytes) },
   });

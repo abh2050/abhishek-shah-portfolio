@@ -1,8 +1,14 @@
 export const experience = [
   {
+    "company": "Intel",
+    "title": "AI Inference and Accelerated Computing",
+    "period": "Dec 2026–present",
+    "description": "Enterprise AI infrastructure, with a focus on inference: hardware sizing, model serving, and private deployment."
+  },
+  {
     "company": "SSOE Group",
     "title": "AI Solution Architect and Technical Program Manager",
-    "period": "Sep 2025–present",
+    "period": "Sep 2025–Dec 2026",
     "description": "Enterprise AI program delivery, platform governance, and oversight of RAG and agent workstreams in architecture, engineering, and construction."
   },
   {

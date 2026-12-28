@@ -89,6 +89,8 @@ h2{line-height:1.1}
 .more-tile{position:relative}
 .more-tile p{font-size:15px;line-height:1.55}
 .more-stack{display:block;font-size:13px;color:var(--blue);margin-top:8px;font-weight:500}
+.more-site{position:relative;z-index:1;margin-left:14px;color:var(--ink);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px;white-space:nowrap}
+.more-site svg{display:inline;margin-left:3px;vertical-align:-1px}
 .more-all{margin-top:36px}
 
 .delivery-section{background:var(--surface);border-block:1px solid var(--line);padding-block:96px}

@@ -1,10 +1,34 @@
 // Additional public repositories shown as icon tiles. Summaries restate each repository's own description;
-// these projects have no case study or evidence review, so no results are claimed here.
+// these projects have no case study here. Any figure quoted is copied from the repository's own README.
 export interface MoreProject {
-  slug: string; title: string; group: string; summary: string; stack: string[];
+  slug: string; title: string; group: string; summary: string; stack: string[]; site?: string;
 }
-export const moreProjectGroups = ['Agent systems', 'Retrieval & documents', 'Industrial & ML engineering'] as const;
+export const moreProjectGroups = ['Decision systems', 'Agent systems', 'Retrieval & documents', 'Industrial & ML engineering'] as const;
 export const moreProjects: MoreProject[] = [
+  { slug: 'ontology-ops', title: 'Ontology Ops', group: 'Decision systems',
+    summary: 'An operations workspace on AWS that groups related late deliveries into one investigation. In testing, the plain rules version beat the AI version, so the recommendation is to ship without the AI.',
+    stack: ['AWS CDK', 'PostgreSQL'], site: 'https://abh2050.github.io/ontology-ops/' },
+  { slug: 'gonogo', title: 'GoNoGo', group: 'Decision systems',
+    summary: 'Patent license clearance on NASA public data. A knowledge graph and seven rules return a verdict with its sources, with 97.5% accuracy and no false approvals on 200 synthetic benchmark questions.',
+    stack: ['Knowledge graph', 'AWS Bedrock'], site: 'https://abh2050.github.io/gonogo/' },
+  { slug: 'energy-decision-ai-databricks', title: 'Energy Decision Platform', group: 'Decision systems',
+    summary: 'Forecasting, optimization, and three bounded agents on Databricks, built to decide whether a site should buy a battery. The evaluation recommended against the purchase.',
+    stack: ['Databricks', 'MLflow'], site: 'https://abh2050.github.io/energy-decision-ai-databricks/' },
+  { slug: 'hvac-ai-service-desk', title: 'Uptime Desk', group: 'Decision systems',
+    summary: 'An HVAC service desk on AWS. It diagnoses a sensor alarm, checks every quote against the equipment manual, and waits for a manager to approve the work order.',
+    stack: ['AWS Bedrock', 'Step Functions'], site: 'https://abh2050.github.io/hvac-ai-service-desk/' },
+  { slug: 'fieldtwin', title: 'FieldTwin', group: 'Decision systems',
+    summary: 'Inspection and maintenance decisions for a simulated gas field. In the cost model, fixed inspection rounds cost less than alarm-driven dispatch.',
+    stack: ['PostGIS', 'React'], site: 'https://abh2050.github.io/fieldtwin/' },
+  { slug: 'driftline', title: 'Driftline', group: 'Agent systems',
+    summary: 'Detects when a RAG application gets worse, proves a fix in a sandbox, and opens the pull request. A person merges it. All 21 injected faults were detected.',
+    stack: ['Azure', 'OpenTelemetry'], site: 'https://abh2050.github.io/driftline/' },
+  { slug: 'deepdive-agent-arena-2026', title: 'DeepDive', group: 'Agent systems',
+    summary: 'A research agent that accepts a claim only when the quote appears in a fetched source and a second model agrees that the source supports it.',
+    stack: ['LangGraph', 'ChromaDB'], site: 'https://abh2050.github.io/deepdive-agent-arena-2026/' },
+  { slug: 'explainer-gif', title: 'Explainer GIF', group: 'Agent systems',
+    summary: 'A Claude skill that turns a short description into a looping animation. The samples explain inference ideas such as continuous batching, KV cache, and time to first token.',
+    stack: ['Claude skill', 'Python'] },
   { slug: 'linegate', title: 'LineGate', group: 'Industrial & ML engineering',
     summary: 'Bosch production-line failure prediction that refuses the leaderboard’s row-order leak: honest LightGBM on 1.18M parts, a dollars-per-shift cost policy, and agents that must pass leak tests.',
     stack: ['LightGBM', 'Python'] },
@@ -14,7 +38,7 @@ export const moreProjects: MoreProject[] = [
   { slug: 'langgraph_data_analytics_agents', title: 'Data Analytics Agents', group: 'Agent systems',
     summary: 'Conversational data analysis in which router, pandas, charting, search, memory, and code-execution agents are coordinated in LangGraph.',
     stack: ['LangGraph', 'Python'] },
-  { slug: 'jev-test-confidence-gate', title: 'Confidence Gate', group: 'Agent systems',
+  { slug: 'jev-test-confidence-gate', title: 'Confidence Gate', group: 'Decision systems',
     summary: 'Support-triage benchmark comparing TypeSafe Jev and OpenAI on the same LangGraph workflow, with a confidence gate that routes uncertain cases to a human.',
     stack: ['LangGraph', 'TypeSafe Jev'] },
   { slug: 'agentic-memory-patterns', title: 'Agentic Memory Patterns', group: 'Agent systems',
@@ -33,7 +57,7 @@ export const moreProjects: MoreProject[] = [
     summary: 'Retrieves 10-K, 10-Q, and 8-K filings by ticker and converts them into a vector store for querying and trend comparison.',
     stack: ['Vector search', 'Streamlit'] },
   { slug: 'reinforcement_learning_based_pump_control_with_edge_deployment', title: 'RL Pump Control', group: 'Industrial & ML engineering',
-    summary: 'Closed-loop pump control combining a physics-plus-ML model with reinforcement learning, served at the edge over FastAPI and MQTT.',
+    summary: 'A simulation-first control prototype. It combines a physics model with learned flow prediction, trains a PPO policy, and serves it over FastAPI and MQTT.',
     stack: ['RL', 'MQTT'] },
   { slug: 'machine-failure-api-aws-ECR', title: 'Machine Failure API', group: 'Industrial & ML engineering',
     summary: 'Gradient-boosting failure scoring on the AI4I 2020 dataset, packaged as a container service returning probability, threshold, and model version.',

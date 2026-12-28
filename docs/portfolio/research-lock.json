@@ -1,5 +1,26 @@
 [
   {
+    "repo": "heterogeneous-llm-inference-on-aws",
+    "branch": "main",
+    "sha": "dbf21da8832c3329d0346479e5c1b139d4130ca0",
+    "retrieved": "2026-12-27",
+    "license": null
+  },
+  {
+    "repo": "private-inference-on-intel",
+    "branch": "main",
+    "sha": "4482fd63b7a936302c0c4463bcea2ed832d5c022",
+    "retrieved": "2026-12-27",
+    "license": null
+  },
+  {
+    "repo": "enterprise-ai-control-plane",
+    "branch": "main",
+    "sha": "015f0b97cc5eac907eaa7b851e30220bceec6807",
+    "retrieved": "2026-12-27",
+    "license": null
+  },
+  {
     "repo": "enterprise-rag-aws",
     "branch": "main",
     "sha": "e7a4f5b08c35ffa666e4c1d45b47208c6a96462a",

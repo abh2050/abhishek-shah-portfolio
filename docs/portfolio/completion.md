@@ -1,5 +1,13 @@
 # Release readiness
 
+## Update 2026-12-27
+
+- Branch: `update/inference-portfolio`. The site now shows nine case studies and twenty project tiles.
+- The current role is Intel, AI Inference and Accelerated Computing, since December 2026. The location is Portland, Oregon.
+- **Open item:** `public/resume/Abhishek-Shah-Resume.pdf` still lists SSOE Group as the current employer, says the owner is looking for roles, and shows a phone number. Replace the file under the same name.
+
+The record below describes the 2026-10-01 release.
+
 - Branch: `feat/evidence-backed-portfolio` (baseline `5a0b3da`), not committed, pushed, or merged.
 - Checked: 2026-10-01, Node 24.21.0.
 - Overall: **ready for owner review**. All automated gates pass. The items under "Owner decisions" still need your sign-off before merging.

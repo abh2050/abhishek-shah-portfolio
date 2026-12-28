@@ -53,6 +53,6 @@ export function Layout({ children }: { children: ReactNode }) {
       </div>
     </header>
     <main id="main" tabIndex={-1}>{children}</main>
-    <footer className="site-footer"><div className="shell footer-inner"><Link className="brand" to="/">Abhishek Shah<span className="accent">.</span></Link><p>Built around evidence. Based in Beaverton, Oregon.</p><span>© {new Date().getFullYear()} {profile.name}</span></div></footer>
+    <footer className="site-footer"><div className="shell footer-inner"><Link className="brand" to="/">Abhishek Shah<span className="accent">.</span></Link><p>Built around evidence. Based in Portland, Oregon.</p><span>© {new Date().getFullYear()} {profile.name}</span></div></footer>
   </>;
 }
