@@ -340,5 +340,214 @@
       "bytes": 16370,
       "sha256": "6d938f321eacb1385c85d302da6247c82c6966b6af9b570abe149e23824b8038"
     }
+  },
+  {
+    "slug": "heterogeneous-llm-inference-on-aws",
+    "file": "assets/generated/icons/heterogeneous-llm-inference-on-aws.png",
+    "model": "three.js local render",
+    "prompt": "a router node linked by rods to a tall ink and copper accelerator rack and a shorter aluminum processor rack on one base",
+    "requestId": "scripts/render-icons.mjs",
+    "generatedAt": "2026-12-28T03:53:57.621Z",
+    "sourceHash": "7a7b482351e54e6c449406277c7b37c56874714e61c2abf8243150e48b54bead",
+    "rights": "Original render from scripts/render-icons.mjs; illustrative icon, not a project artifact.",
+    "processing": "Near-white backdrop (>236) snapped to white, trimmed white margin, fitted to 72% of a 560px white square, WebP quality 84.",
+    "output": {
+      "path": "images/icons/heterogeneous-llm-inference-on-aws.webp",
+      "width": 560,
+      "height": 560,
+      "format": "webp",
+      "bytes": 15894,
+      "sha256": "1df32ba0ffcc4c436a9876ae386f3b8cd27de71abe69f85994f4f8c6a3c9419e"
+    }
+  },
+  {
+    "slug": "private-inference-on-intel",
+    "file": "assets/generated/icons/private-inference-on-intel.png",
+    "model": "three.js local render",
+    "prompt": "a square processor package with an aluminum heat spreader and copper pins, locked by a small padlock",
+    "requestId": "scripts/render-icons.mjs",
+    "generatedAt": "2026-12-28T03:53:57.840Z",
+    "sourceHash": "df73c36b613d15a47485c952b9a29979079d64d3ee31850ab5a0af3a531b56ab",
+    "rights": "Original render from scripts/render-icons.mjs; illustrative icon, not a project artifact.",
+    "processing": "Near-white backdrop (>236) snapped to white, trimmed white margin, fitted to 72% of a 560px white square, WebP quality 84.",
+    "output": {
+      "path": "images/icons/private-inference-on-intel.webp",
+      "width": 560,
+      "height": 560,
+      "format": "webp",
+      "bytes": 10262,
+      "sha256": "8588b59346c67228723444c7b620b3d744936569b07d9e48bc578757b44f1a99"
+    }
+  },
+  {
+    "slug": "enterprise-ai-control-plane",
+    "file": "assets/generated/icons/enterprise-ai-control-plane.png",
+    "model": "three.js local render",
+    "prompt": "a rounded control console with three sliders, a copper dial and a glass panel",
+    "requestId": "scripts/render-icons.mjs",
+    "generatedAt": "2026-12-28T03:53:58.009Z",
+    "sourceHash": "ff536dfc90094bba9c983ec74c3d0fcffae90799f0816a798f3f86e266c4409b",
+    "rights": "Original render from scripts/render-icons.mjs; illustrative icon, not a project artifact.",
+    "processing": "Near-white backdrop (>236) snapped to white, trimmed white margin, fitted to 72% of a 560px white square, WebP quality 84.",
+    "output": {
+      "path": "images/icons/enterprise-ai-control-plane.webp",
+      "width": 560,
+      "height": 560,
+      "format": "webp",
+      "bytes": 10388,
+      "sha256": "9409a5d60175ba9c847f5c935f9b0945cfafe33e32c232ecf73dc756eef1ba57"
+    }
+  },
+  {
+    "slug": "ontology-ops",
+    "file": "assets/generated/icons/ontology-ops.png",
+    "model": "three.js local render",
+    "prompt": "a copper parcel linked by thin rods to smaller parcels and round nodes",
+    "requestId": "scripts/render-icons.mjs",
+    "generatedAt": "2026-12-28T03:53:58.144Z",
+    "sourceHash": "1cee53afe31225e74250714fcd417e33c3c86ac4dfaccd022d251fd1991c64c2",
+    "rights": "Original render from scripts/render-icons.mjs; illustrative icon, not a project artifact.",
+    "processing": "Near-white backdrop (>236) snapped to white, trimmed white margin, fitted to 72% of a 560px white square, WebP quality 84.",
+    "output": {
+      "path": "images/icons/ontology-ops.webp",
+      "width": 560,
+      "height": 560,
+      "format": "webp",
+      "bytes": 10698,
+      "sha256": "9fae2ff6f348736999bf37c415f7733dba8994d35e47c568d6565f00a0c7559d"
+    }
+  },
+  {
+    "slug": "gonogo",
+    "file": "assets/generated/icons/gonogo.png",
+    "model": "three.js local render",
+    "prompt": "a two-lens signal post with a lit teal lens beside a short stack of documents",
+    "requestId": "scripts/render-icons.mjs",
+    "generatedAt": "2026-12-28T03:53:58.286Z",
+    "sourceHash": "2e406df448f4eb422d82962a471c5dc9004ad890fa1e2228b22f33f522878a69",
+    "rights": "Original render from scripts/render-icons.mjs; illustrative icon, not a project artifact.",
+    "processing": "Near-white backdrop (>236) snapped to white, trimmed white margin, fitted to 72% of a 560px white square, WebP quality 84.",
+    "output": {
+      "path": "images/icons/gonogo.webp",
+      "width": 560,
+      "height": 560,
+      "format": "webp",
+      "bytes": 11900,
+      "sha256": "5376c124bb1473da0925e35883e886363e9d5bc576e4ee1c1517f80f5e0f1860"
+    }
+  },
+  {
+    "slug": "driftline",
+    "file": "assets/generated/icons/driftline.png",
+    "model": "three.js local render",
+    "prompt": "a row of frosted glass bars that step down, the last one copper, under a thin baseline rod",
+    "requestId": "scripts/render-icons.mjs",
+    "generatedAt": "2026-12-28T03:53:58.463Z",
+    "sourceHash": "30df11dccd4752e7b5824fc44db7a59324dd961fee2640a7d28c5e0980a9f9aa",
+    "rights": "Original render from scripts/render-icons.mjs; illustrative icon, not a project artifact.",
+    "processing": "Near-white backdrop (>236) snapped to white, trimmed white margin, fitted to 72% of a 560px white square, WebP quality 84.",
+    "output": {
+      "path": "images/icons/driftline.webp",
+      "width": 560,
+      "height": 560,
+      "format": "webp",
+      "bytes": 9154,
+      "sha256": "8a630989f176d3bd4cd78657bf851aa697480460e2b11ccc568684b0cd64c7d4"
+    }
+  },
+  {
+    "slug": "hvac-ai-service-desk",
+    "file": "assets/generated/icons/hvac-ai-service-desk.png",
+    "model": "three.js local render",
+    "prompt": "a rooftop air handling unit with a circular fan and side louvers",
+    "requestId": "scripts/render-icons.mjs",
+    "generatedAt": "2026-12-28T03:53:58.671Z",
+    "sourceHash": "ff388e9a8653c32d7d4650821b3a46ce37e7cad2e0add175ea3fda41e5592912",
+    "rights": "Original render from scripts/render-icons.mjs; illustrative icon, not a project artifact.",
+    "processing": "Near-white backdrop (>236) snapped to white, trimmed white margin, fitted to 72% of a 560px white square, WebP quality 84.",
+    "output": {
+      "path": "images/icons/hvac-ai-service-desk.webp",
+      "width": 560,
+      "height": 560,
+      "format": "webp",
+      "bytes": 14886,
+      "sha256": "0a7583e788fde2e27786daa91fdda6bb4a711ada08ab0a1354f8c3bc84a94f1b"
+    }
+  },
+  {
+    "slug": "energy-decision-ai-databricks",
+    "file": "assets/generated/icons/energy-decision-ai-databricks.png",
+    "model": "three.js local render",
+    "prompt": "three battery cells with different charge levels on an ink base",
+    "requestId": "scripts/render-icons.mjs",
+    "generatedAt": "2026-12-28T03:53:58.830Z",
+    "sourceHash": "04b36cc078715beaf9a043cb0c81b0dba76292d3fc9f2e1c57a6794732234343",
+    "rights": "Original render from scripts/render-icons.mjs; illustrative icon, not a project artifact.",
+    "processing": "Near-white backdrop (>236) snapped to white, trimmed white margin, fitted to 72% of a 560px white square, WebP quality 84.",
+    "output": {
+      "path": "images/icons/energy-decision-ai-databricks.webp",
+      "width": 560,
+      "height": 560,
+      "format": "webp",
+      "bytes": 8720,
+      "sha256": "6794ee907ac9ddd2915ce481f979eed811e9ef89f2c39510a16a1420ebd6288c"
+    }
+  },
+  {
+    "slug": "fieldtwin",
+    "file": "assets/generated/icons/fieldtwin.png",
+    "model": "three.js local render",
+    "prompt": "a pipeline valve with a copper hand wheel, mirrored by a glass twin",
+    "requestId": "scripts/render-icons.mjs",
+    "generatedAt": "2026-12-28T03:53:59.022Z",
+    "sourceHash": "363bd6f2b5f9e30012795568b687bceae5fced1cb41995742dcc72a1a8a99387",
+    "rights": "Original render from scripts/render-icons.mjs; illustrative icon, not a project artifact.",
+    "processing": "Near-white backdrop (>236) snapped to white, trimmed white margin, fitted to 72% of a 560px white square, WebP quality 84.",
+    "output": {
+      "path": "images/icons/fieldtwin.webp",
+      "width": 560,
+      "height": 560,
+      "format": "webp",
+      "bytes": 10100,
+      "sha256": "d05f4a42396b515e5a3c94fac67ee30c2814656bde3c6621482937a97491afda"
+    }
+  },
+  {
+    "slug": "deepdive-agent-arena-2026",
+    "file": "assets/generated/icons/deepdive-agent-arena-2026.png",
+    "model": "three.js local render",
+    "prompt": "a magnifier standing over a stack of source pages, one page marked in copper",
+    "requestId": "scripts/render-icons.mjs",
+    "generatedAt": "2026-12-28T03:53:59.268Z",
+    "sourceHash": "968cce58fb06e35b25556af68a75d3c27231bc6ff7e1461ca13ffa211ccebb7a",
+    "rights": "Original render from scripts/render-icons.mjs; illustrative icon, not a project artifact.",
+    "processing": "Near-white backdrop (>236) snapped to white, trimmed white margin, fitted to 72% of a 560px white square, WebP quality 84.",
+    "output": {
+      "path": "images/icons/deepdive-agent-arena-2026.webp",
+      "width": 560,
+      "height": 560,
+      "format": "webp",
+      "bytes": 17244,
+      "sha256": "38c38b4699d6c9a071ec8d446899af2e7985fc87d5d6844418ecd564c74bdbcf"
+    }
+  },
+  {
+    "slug": "explainer-gif",
+    "file": "assets/generated/icons/explainer-gif.png",
+    "model": "three.js local render",
+    "prompt": "three offset film frames with a copper play symbol on the front frame",
+    "requestId": "scripts/render-icons.mjs",
+    "generatedAt": "2026-12-28T03:53:59.538Z",
+    "sourceHash": "c8ef06a7cf897593324bce6c4750f3bb69f6467908fa8910ed18a8c052fe4d20",
+    "rights": "Original render from scripts/render-icons.mjs; illustrative icon, not a project artifact.",
+    "processing": "Near-white backdrop (>236) snapped to white, trimmed white margin, fitted to 72% of a 560px white square, WebP quality 84.",
+    "output": {
+      "path": "images/icons/explainer-gif.webp",
+      "width": 560,
+      "height": 560,
+      "format": "webp",
+      "bytes": 10118,
+      "sha256": "28656af231354faf0b95c4ff96ea454305fe097fb38c249d078e329f0b3819f1"
+    }
   }
 ]

@@ -8,6 +8,9 @@ import { repoUrl, type MoreProject } from '@/content/more-projects';
 
 // The one recorded result each card leads with; full scope and limits are in the case study.
 const headline: Record<string, string> = {
+  'heterogeneous-llm-inference-on-aws': 'hetero-ttft',
+  'private-inference-on-intel': 'xeon-users',
+  'enterprise-ai-control-plane': 'cp-gates',
   'enterprise-rag-aws': 'rag-scenarios',
   'yieldloop-wafer-triage-with-HIL': 'yield-accuracy',
   'edge-ai-inspection-gates': 'edge-latency',
@@ -41,7 +44,7 @@ export function MoreProjectTile({ project }: { project: MoreProject }) {
     <div>
       <h4><a href={repoUrl(project.slug)} target="_blank" rel="noopener noreferrer">{project.title}<ArrowUpRight size={15} aria-hidden="true" /><span className="sr-only"> on GitHub (opens in a new tab)</span></a></h4>
       <p>{project.summary}</p>
-      <span className="more-stack">{project.stack.join(' · ')}</span>
+      <span className="more-stack">{project.stack.join(' · ')}{project.site && <a className="more-site" href={project.site} target="_blank" rel="noopener noreferrer">Project site<ArrowUpRight size={13} aria-hidden="true" /><span className="sr-only"> for {project.title} (opens in a new tab)</span></a>}</span>
     </div>
   </article>;
 }

@@ -13,9 +13,9 @@ import {icons} from '../src/content/icons';
 import {moreProjects} from '../src/content/more-projects';
 const manifest=JSON.parse(await fs.readFile('docs/portfolio/assets.json','utf8'));
 const lock=JSON.parse(await fs.readFile('docs/portfolio/research-lock.json','utf8'));
-assert.equal(projects.length,6);assert.equal(new Set(projects.map(p=>p.slug)).size,6);
+assert.equal(projects.length,9);assert.equal(new Set(projects.map(p=>p.slug)).size,9);
 assert.equal(new Set(evidence.map(c=>c.id)).size,evidence.length);
-assert.equal(profile.employer,'SSOE Group');assert.equal(experience[0].company,profile.employer);assert.equal(experience[0].title,profile.title);
+assert.equal(profile.employer,'Intel');assert.equal(experience[0].company,profile.employer);assert.equal(experience[0].title,profile.title);
 assert(!experience.slice(1).some(e=>e.period.includes('present')));
 for(const project of projects){
  assert.match(project.sha,/^[0-9a-f]{40}$/);assert.equal(lock.find(r=>r.repo===project.slug)?.sha,project.sha);

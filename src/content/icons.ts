@@ -89,5 +89,60 @@ export const icons: Record<string, { path: string; width: number; height: number
     "path": "images/icons/llama-2_fine_tune_AWS_deploy.webp",
     "width": 560,
     "height": 560
+  },
+  "heterogeneous-llm-inference-on-aws": {
+    "path": "images/icons/heterogeneous-llm-inference-on-aws.webp",
+    "width": 560,
+    "height": 560
+  },
+  "private-inference-on-intel": {
+    "path": "images/icons/private-inference-on-intel.webp",
+    "width": 560,
+    "height": 560
+  },
+  "enterprise-ai-control-plane": {
+    "path": "images/icons/enterprise-ai-control-plane.webp",
+    "width": 560,
+    "height": 560
+  },
+  "ontology-ops": {
+    "path": "images/icons/ontology-ops.webp",
+    "width": 560,
+    "height": 560
+  },
+  "gonogo": {
+    "path": "images/icons/gonogo.webp",
+    "width": 560,
+    "height": 560
+  },
+  "driftline": {
+    "path": "images/icons/driftline.webp",
+    "width": 560,
+    "height": 560
+  },
+  "hvac-ai-service-desk": {
+    "path": "images/icons/hvac-ai-service-desk.webp",
+    "width": 560,
+    "height": 560
+  },
+  "energy-decision-ai-databricks": {
+    "path": "images/icons/energy-decision-ai-databricks.webp",
+    "width": 560,
+    "height": 560
+  },
+  "fieldtwin": {
+    "path": "images/icons/fieldtwin.webp",
+    "width": 560,
+    "height": 560
+  },
+  "deepdive-agent-arena-2026": {
+    "path": "images/icons/deepdive-agent-arena-2026.webp",
+    "width": 560,
+    "height": 560
+  },
+  "explainer-gif": {
+    "path": "images/icons/explainer-gif.webp",
+    "width": 560,
+    "height": 560
   }
 };

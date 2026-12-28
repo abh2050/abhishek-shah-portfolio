@@ -1,13 +1,11 @@
 {
   "status": "passed",
-  "reviewedAt": "2026-10-01",
-  "reviewer": "Claude Code (manual screenshot and keyboard review)",
+  "reviewedAt": "2026-12-27",
+  "reviewer": "Claude (screenshot review)",
   "scope": [
-    "home at 360, 390, 768, 1024, 1440",
-    "enterprise-rag-aws at 360, 390, 768, 1024, 1440",
-    "all six case studies at 390 and 1440",
-    "writing archive, not-found, mobile menu, reduced motion at 390"
+    "home at 390 and 1440",
+    "the three new case studies at 390 and 1440"
   ],
   "overflow": 0,
-  "notes": "See docs/portfolio/visual-review.md for findings and fixes."
+  "notes": "Existing case studies were not redesigned and are covered by the behavioral suite. Earlier review: docs/portfolio/visual-review.md."
 }

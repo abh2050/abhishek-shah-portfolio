@@ -2,7 +2,7 @@ import { chromium } from 'playwright';
 import fs from 'node:fs/promises';
 const base='http://127.0.0.1:4173/abhishek-shah-portfolio/';
 const dir='docs/portfolio/verification/screenshots';await fs.mkdir(dir,{recursive:true});
-const slugs=['enterprise-rag-aws','yieldloop-wafer-triage-with-HIL','edge-ai-inspection-gates','sentinel-ai','fault-triage-ai','mlx-sft-pubmedqa'];
+const slugs=['enterprise-rag-aws','heterogeneous-llm-inference-on-aws','private-inference-on-intel','enterprise-ai-control-plane','yieldloop-wafer-triage-with-HIL','edge-ai-inspection-gates','sentinel-ai','fault-triage-ai','mlx-sft-pubmedqa'];
 const browser=await chromium.launch({channel:'chrome'});const page=await browser.newPage({deviceScaleFactor:1});
 const records=[];
 async function capture(route,name,width){

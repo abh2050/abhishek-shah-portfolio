@@ -1,6 +1,189 @@
 import type { Project } from "./types";
 export const projects: Project[] = [
   {
+    "slug": "heterogeneous-llm-inference-on-aws",
+    "title": "Heterogeneous LLM Inference",
+    "category": "Inference",
+    "kicker": "Keep long prompts away from live chat.",
+    "summary": "One API in front of a GPU pool and a CPU pool. Long RAG prompts go to the CPU so that interactive chat stays fast.",
+    "status": "Recorded AWS experiment",
+    "stack": [
+      "vLLM",
+      "NVIDIA L4",
+      "Intel Xeon AMX",
+      "LiteLLM"
+    ],
+    "visuals": [
+      "hetero-latency",
+      "hetero-atlas"
+    ],
+    "metrics": [
+      "hetero-ttft",
+      "hetero-capacity",
+      "hetero-engine"
+    ],
+    "cardFinding": "Single run per condition on one small model. The CPU pool helped by isolating work. It was slower and cost more per token than the GPU.",
+    "problem": "A chat user notices every second before the first word appears. A RAG request carries a long prompt, and the GPU must process that whole prompt before it can answer. When both share one GPU, the long prompt makes every chat user wait. I wanted to know how much that costs and whether a slower CPU pool could absorb the work.",
+    "contribution": "I deployed the same Qwen2.5 1.5B model with vLLM on an NVIDIA L4 instance and on an Intel Xeon instance, and I put a LiteLLM router in front of both. I measured engine throughput, GPU capacity, CPU capacity, router overhead, and mixed traffic. I then built Inference Atlas, a planner that estimates memory, latency, and cost for other models and hardware.",
+    "architecture": "Clients call one OpenAI-compatible API. The router maps a model name to a pool: qwen-fast goes to the L4 for chat, and qwen-batch goes to the Xeon for RAG. Both pools run vLLM 0.29.0 with a 4,096 token limit. Traffic between them stays inside a private network.",
+    "decisions": [
+      {
+        "title": "Route by service target",
+        "body": "The router configuration names each pool after the workload it serves. An application asks for the fast or the batch route, and the operator can change the hardware behind that name without changing the application.",
+        "path": "scripts/router.yaml",
+        "source": "https://github.com/abh2050/heterogeneous-llm-inference-on-aws/blob/dbf21da8832c3329d0346479e5c1b139d4130ca0/scripts/router.yaml"
+      },
+      {
+        "title": "Hold the chat traffic constant across all three runs",
+        "body": "The script sends the same 1,500 chat requests, at the same rate and with the same seed, in every run. Only the destination of the RAG work changes. The difference in chat latency can then be attributed to the routing choice.",
+        "path": "scripts/offload.sh",
+        "source": "https://github.com/abh2050/heterogeneous-llm-inference-on-aws/blob/dbf21da8832c3329d0346479e5c1b139d4130ca0/scripts/offload.sh"
+      }
+    ],
+    "protocol": "Chat requests used 256 input and 128 output tokens. RAG requests used 2,048 input and 256 output tokens. Chat ran at 24 requests per second, about 70 percent of the measured capacity. The service target was p99 first token within 1 second and p99 inter-token latency within 100 milliseconds.",
+    "tradeoffs": [
+      "The routed RAG job took 186 seconds on the CPU and 164 seconds on the overloaded GPU. The batch job waited longer so that chat users did not.",
+      "Chat output cost about $0.055 per million tokens on the GPU and about $0.78 on the CPU, at the instance prices used in the run.",
+      "Capping the engine at 16 concurrent sequences improved p99 inter-token latency to 16.9 ms and cut throughput from 5,011 to 1,063 tokens per second."
+    ],
+    "limitations": [
+      "Each mixed traffic condition ran once, so the exact improvement needs repeated trials.",
+      "The routed run measured 112 ms p99 inter-token latency and missed the 100 ms target.",
+      "The router and both load generators shared a four vCPU host with the GPU server, which probably added delay.",
+      "CPU sweeps were short, so the CPU capacity figures are upper bounds."
+    ],
+    "production": "Move the router and load generators to their own hosts, repeat each run at least three times, add authentication and quotas at the gateway, alert on p99 first token and queue depth, and test failover across zones.",
+    "viewer": "https://abh2050.github.io/heterogeneous-llm-inference-on-aws/",
+    "viewerLabel": "Interactive explainer",
+    "evidencePath": "RUNLOG.md",
+    "repository": "https://github.com/abh2050/heterogeneous-llm-inference-on-aws",
+    "sha": "dbf21da8832c3329d0346479e5c1b139d4130ca0",
+    "reviewed": "2026-12-27",
+    "evidenceUrl": "https://github.com/abh2050/heterogeneous-llm-inference-on-aws/blob/dbf21da8832c3329d0346479e5c1b139d4130ca0/RUNLOG.md"
+  },
+  {
+    "slug": "private-inference-on-intel",
+    "title": "Private Inference on Xeon",
+    "category": "Inference",
+    "kicker": "Measure the node before buying the fleet.",
+    "summary": "A timed, private LLM deployment on one Intel Xeon server. It records install effort, user capacity, estimated cost, and the effect of AMX.",
+    "status": "Recorded cloud benchmark",
+    "stack": [
+      "Intel Xeon AMX",
+      "vLLM",
+      "Kubernetes",
+      "KServe"
+    ],
+    "visuals": [
+      "xeon-capacity",
+      "xeon-architecture"
+    ],
+    "metrics": [
+      "xeon-users",
+      "xeon-cost",
+      "xeon-install"
+    ],
+    "cardFinding": "Independent benchmark with one run per configuration on a 0.6B model. Costs are estimates. I ran it in November 2026, before I joined Intel.",
+    "problem": "Some teams must keep models and data on their own servers. Before they buy hardware they need to know how long the install takes, how many users one server can hold, and what each token will cost. I could not find published numbers for this stack, so I measured them.",
+    "contribution": "I wrote scripts that rent a Xeon server, install Intel AI for Enterprise Inference, run four experiments, and delete the server. I also wrote the load generator, which sends every request through the same gateway and sign-in path that a client would use.",
+    "architecture": "Envoy Gateway ends the TLS connection and checks a Keycloak token. Envoy AI Gateway reads the model name and selects a route. vLLM serves the model on 8 pinned Xeon cores, and oneDNN runs the matrix math on the AMX units. Kubernetes runs everything on a single node.",
+    "decisions": [
+      {
+        "title": "Change one variable to isolate AMX",
+        "body": "The second experiment repeats the first with one environment variable that caps the instruction set in oneDNN. The model, cores, and prompts stay the same. A probe inside each pod confirmed that the cap took effect.",
+        "path": "node/experiments.sh",
+        "source": "https://github.com/abh2050/private-inference-on-intel/blob/4482fd63b7a936302c0c4463bcea2ed832d5c022/node/experiments.sh"
+      },
+      {
+        "title": "Count failed requests in the results",
+        "body": "The load generator records each failed request and includes it in the report. A run can only meet the target if every request succeeds.",
+        "path": "node/bench.py",
+        "source": "https://github.com/abh2050/private-inference-on-intel/blob/4482fd63b7a936302c0c4463bcea2ed832d5c022/node/bench.py"
+      }
+    ],
+    "protocol": "The target was set before the run: p95 first token within 2 seconds, at least 10 output tokens per second per user, and no failed requests. Prompts were about 600 tokens and answers were 128 tokens. Load rose from 1 to 48 concurrent users.",
+    "tradeoffs": [
+      "AMX gave a single user 1.2 times the throughput and gave 16 users 3.1 times. Prompt processing dominates under load, and that is the work AMX speeds up.",
+      "Throughput stopped rising at about 217 tokens per second. Past 24 users, extra load mostly lengthened the wait.",
+      "A 3B model reached 5.2 tokens per second for one user on the same 8 cores. Interactive use at that size needs more cores or an accelerator."
+    ],
+    "limitations": [
+      "The figures come from one server and one run per configuration, with 32 to 48 requests at each load level.",
+      "The load generator ran on the same server as the model.",
+      "The gateway used a self-signed certificate, and the client skipped verification by default.",
+      "Air-gapped installation and Intel accelerators were not tested."
+    ],
+    "production": "Repeat the runs, test the model size that the workload needs, install a trusted certificate, rehearse an offline install, and size for peak load with spare capacity.",
+    "viewer": "https://abh2050.github.io/private-inference-on-intel/",
+    "viewerLabel": "Interactive results",
+    "evidencePath": "results/2026-11-04-run1/summary.md",
+    "repository": "https://github.com/abh2050/private-inference-on-intel",
+    "sha": "4482fd63b7a936302c0c4463bcea2ed832d5c022",
+    "reviewed": "2026-12-27",
+    "evidenceUrl": "https://github.com/abh2050/private-inference-on-intel/blob/4482fd63b7a936302c0c4463bcea2ed832d5c022/results/2026-11-04-run1/summary.md"
+  },
+  {
+    "slug": "enterprise-ai-control-plane",
+    "title": "Enterprise AI Control Plane",
+    "category": "AI Governance",
+    "kicker": "A release has to earn its approval.",
+    "summary": "A console that tracks AI applications, tests a model against release gates, reserves budget before each paid call, and records who decided.",
+    "status": "Recorded Google Cloud deployment",
+    "stack": [
+      "Google Cloud",
+      "Vertex AI",
+      "BigQuery",
+      "FastAPI"
+    ],
+    "visuals": [
+      "cp-release",
+      "cp-system"
+    ],
+    "metrics": [
+      "cp-gates",
+      "cp-f1",
+      "cp-latency"
+    ],
+    "cardFinding": "Two LLM candidates were stopped by the gates and the simpler classifier stayed in place. The 40-app portfolio is synthetic. The cloud stack is torn down.",
+    "problem": "A large company can run dozens of AI applications with different owners, costs, and approval trails. A good prototype does not show whether the application deserves funding or whether its model can handle sensitive cases. Leaders need one place to see the evidence and record the decision.",
+    "contribution": "I built the React console, the FastAPI service, the evaluation pipeline, the budget ledger, and the Google Cloud deployment. I then ran a real decision through it: whether an LLM should replace a classifier that routes banking support messages.",
+    "architecture": "People reach the console through Identity-Aware Proxy. Cloud Run serves the application and runs the evaluation, monitoring, and export jobs. Firestore holds live records, and a nightly job merges them into BigQuery. Vertex AI serves the candidate models.",
+    "decisions": [
+      {
+        "title": "Reserve money before each model call",
+        "body": "The ledger computes the highest cost of a call and reserves it in a transaction before the call goes out. If a response is lost, the reservation stays in place and the system does not retry on its own.",
+        "path": "backend/control_plane/budget.py",
+        "source": "https://github.com/abh2050/enterprise-ai-control-plane/blob/015f0b97cc5eac907eaa7b851e30220bceec6807/backend/control_plane/budget.py"
+      },
+      {
+        "title": "Fix the gates before the evaluation",
+        "body": "The release thresholds live in a versioned file. They include 0.95 recall on every sensitive intent. Each gate result stores the threshold, the observed value, and the outcome, so a reviewer can check the decision later.",
+        "path": "configs/release_gates.yaml",
+        "source": "https://github.com/abh2050/enterprise-ai-control-plane/blob/015f0b97cc5eac907eaa7b851e30220bceec6807/configs/release_gates.yaml"
+      }
+    ],
+    "protocol": "All three configurations saw the same 1,540 Banking77 cases, with 20 cases for each of 77 intents. Policies were tuned on development data and frozen before the evaluation. Confidence intervals come from a paired bootstrap with 1,000 resamples.",
+    "tradeoffs": [
+      "Gemini 3.8 Flash was more precise on the cases it routed automatically, at 0.976 against 0.944. It also sent more cases to people and had lower overall quality.",
+      "The business model projected $9,687 more net value per month for the LLM under assumed volumes and costs. The release was still withheld, because four sensitive intents missed the recall gate.",
+      "Excluding those four intents did not rescue the release. The narrower scope passed 4 of 6 gates."
+    ],
+    "limitations": [
+      "The 40-app portfolio is synthetic, and the shadow traffic is simulated.",
+      "Every dollar value in the business case is an assumption.",
+      "One person labeled the risk cases and the drift cases.",
+      "The drift drill crossed its alert threshold by only 0.0006, so it says little about how reliable the monitoring is."
+    ],
+    "production": "Collect representative traffic, have independent reviewers label the sensitive cases, add a signal built for drift, fix the confused intents, and evaluate again.",
+    "viewer": "https://abh2050.github.io/enterprise-ai-control-plane/",
+    "viewerLabel": "Project site and demo",
+    "evidencePath": "docs/release_recommendation.md",
+    "repository": "https://github.com/abh2050/enterprise-ai-control-plane",
+    "sha": "015f0b97cc5eac907eaa7b851e30220bceec6807",
+    "reviewed": "2026-12-27",
+    "evidenceUrl": "https://github.com/abh2050/enterprise-ai-control-plane/blob/015f0b97cc5eac907eaa7b851e30220bceec6807/docs/release_recommendation.md"
+  },
+  {
     "slug": "enterprise-rag-aws",
     "title": "Enterprise RAG on AWS",
     "category": "Enterprise AI",

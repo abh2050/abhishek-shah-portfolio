@@ -20,7 +20,8 @@
     "assets:prepare": "node scripts/prepare-assets.mjs && node scripts/social-card.mjs",
     "higgsfield:example": "tsx scripts/higgsfield/index.ts",
     "icons:generate": "tsx scripts/higgsfield/generate-icons.ts",
-    "icons:prepare": "node scripts/prepare-icons.mjs"
+    "icons:prepare": "node scripts/prepare-icons.mjs",
+    "icons:render": "node scripts/render-icons.mjs"
   },
   "dependencies": {
     "@higgsfield/client": "^0.2.6",
@@ -94,6 +95,7 @@
     "postcss": "^8.5.6",
     "sharp": "^0.35.5",
     "tailwindcss": "^3.4.17",
+    "three": "^0.185.1",
     "tsx": "^4.23.15",
     "typescript": "^5.8.3",
     "typescript-eslint": "^8.38.0",

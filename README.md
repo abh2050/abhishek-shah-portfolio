@@ -1,6 +1,6 @@
 # Abhishek Shah — portfolio
 
-Source for <https://abh2050.github.io/abhishek-shah-portfolio/>: six evidence-backed case studies, career history, writing, and a downloadable résumé.
+Source for <https://abh2050.github.io/abhishek-shah-portfolio/>: nine evidence-backed case studies, career history, writing, and a downloadable résumé.
 
 React 18 · TypeScript · Vite 6 · Tailwind · React Router 7 (HashRouter) · GitHub Pages. No backend.
 
@@ -18,7 +18,7 @@ npm run dev        # http://localhost:8080/abhishek-shah-portfolio/
 |---|---|
 | `src/content/profile.ts` | Name, current title/employer, contact links, résumé path |
 | `src/content/experience.ts`, `education.ts` | Career and education |
-| `src/content/projects.ts` | The six case studies (order = homepage order) |
+| `src/content/projects.ts` | The nine case studies (order = homepage order) |
 | `src/content/evidence.ts` | Claims register: every displayed metric with scope, limitation, and source at a pinned commit |
 | `src/content/assets.ts` | Image metadata; provenance in `docs/portfolio/assets.json` |
 | `src/content/writing.ts` | Articles and podcasts for the archive |
@@ -28,6 +28,8 @@ Changing the current role: update `profile.title` and `experience[0].title` toge
 
 Updating the résumé: replace `public/resume/Abhishek-Shah-Resume.pdf` with the new PDF. Keep the filename or update `profile.resume`.
 
+Adding a project icon: describe the object in `scripts/render-icons.mjs`, then run `npm run icons:render -- <slug>` and `npm run icons:prepare`. This renders locally and costs nothing. `npm run icons:generate` is the paid Higgsfield route.
+
 Adding images: put sources where `scripts/prepare-assets.mjs` expects them and run `npm run assets:prepare`. The content check rejects any shipped image that has no provenance record.
 
 ## Verification
@@ -36,7 +38,7 @@ Adding images: put sources where `scripts/prepare-assets.mjs` expects them and r
 npm run verify     # typecheck → lint → build → check:content → test:e2e → check:release
 ```
 
-Results go to `docs/portfolio/verification/verify.json`, with one log per step. The Playwright suite runs against the production build at `/abhishek-shah-portfolio/`. It covers navigation, all six case studies, refresh/back, unknown routes, FAQ, the figure viewer, the résumé PDF, archive embeds, metadata, axe (WCAG 2.1 AA) at 390/1440, and reduced motion.
+Results go to `docs/portfolio/verification/verify.json`, with one log per step. The Playwright suite runs against the production build at `/abhishek-shah-portfolio/`. It covers navigation, all nine case studies, refresh/back, unknown routes, FAQ, the figure viewer, the résumé PDF, archive embeds, metadata, axe (WCAG 2.1 AA) at 390/1440, and reduced motion.
 
 Other scripts:
 

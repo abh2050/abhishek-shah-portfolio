@@ -1,12 +1,84 @@
 [
   {
+    "id": "hetero-latency",
+    "project": "heterogeneous-llm-inference-on-aws",
+    "sourceRepository": "abhishek-shah-portfolio",
+    "sourceSha": null,
+    "sourcePath": "assets/generated/figures/hetero-latency.png",
+    "sourceUrl": null,
+    "rights": "Original chart rendered by scripts/render-figures.mjs from the result files in heterogeneous-llm-inference-on-aws at the pinned commit.",
+    "attribution": "Source: Abhishek Shah / heterogeneous-llm-inference-on-aws",
+    "alt": "Chat p99 time to first token: 91 ms alone, 24.7 s with RAG on the same GPU, and 289 ms with RAG routed to the CPU.",
+    "caption": "Chat latency in the three recorded runs, drawn for this page from the benchmark files. The horizontal scale is logarithmic, and each condition ran once."
+  },
+  {
+    "id": "hetero-atlas",
+    "project": "heterogeneous-llm-inference-on-aws",
+    "sourceRepository": "heterogeneous-llm-inference-on-aws",
+    "sourceSha": "dbf21da8832c3329d0346479e5c1b139d4130ca0",
+    "sourcePath": "app/docs/preview.jpg",
+    "sourceUrl": "https://raw.githubusercontent.com/abh2050/heterogeneous-llm-inference-on-aws/dbf21da8832c3329d0346479e5c1b139d4130ca0/app/docs/preview.jpg",
+    "rights": "Original project artifact by Abhishek Shah; reused for the owner’s portfolio. No standalone repository asset license found.",
+    "attribution": "Source: Abhishek Shah / heterogeneous-llm-inference-on-aws",
+    "alt": "Inference Atlas planner comparing serving configurations by latency, capacity, and hourly cost.",
+    "caption": "Inference Atlas, the capacity planner built from this work. The values on screen are estimates that need a benchmark to confirm them."
+  },
+  {
+    "id": "xeon-capacity",
+    "project": "private-inference-on-intel",
+    "sourceRepository": "private-inference-on-intel",
+    "sourceSha": "4482fd63b7a936302c0c4463bcea2ed832d5c022",
+    "sourcePath": "docs/preview-capacity.png",
+    "sourceUrl": "https://raw.githubusercontent.com/abh2050/private-inference-on-intel/4482fd63b7a936302c0c4463bcea2ed832d5c022/docs/preview-capacity.png",
+    "rights": "Original project artifact by Abhishek Shah; reused for the owner’s portfolio. No standalone repository asset license found.",
+    "attribution": "Source: Abhishek Shah / private-inference-on-intel",
+    "alt": "Output throughput and p95 time to first token against concurrent users, with AMX on, AMX off, and a 3B model.",
+    "caption": "Recorded capacity sweep on 8 Xeon cores. The shaded area misses the 2 second target."
+  },
+  {
+    "id": "xeon-architecture",
+    "project": "private-inference-on-intel",
+    "sourceRepository": "private-inference-on-intel",
+    "sourceSha": "4482fd63b7a936302c0c4463bcea2ed832d5c022",
+    "sourcePath": "docs/architecture.png",
+    "sourceUrl": "https://raw.githubusercontent.com/abh2050/private-inference-on-intel/4482fd63b7a936302c0c4463bcea2ed832d5c022/docs/architecture.png",
+    "rights": "Original project artifact by Abhishek Shah; reused for the owner’s portfolio. No standalone repository asset license found.",
+    "attribution": "Source: Abhishek Shah / private-inference-on-intel",
+    "alt": "Single Xeon server running Kubernetes, with an identity check, model routing, and a vLLM pod pinned to 8 cores.",
+    "caption": "Architecture of the benchmark deployment. The server was deleted after the run."
+  },
+  {
+    "id": "cp-release",
+    "project": "enterprise-ai-control-plane",
+    "sourceRepository": "enterprise-ai-control-plane",
+    "sourceSha": "015f0b97cc5eac907eaa7b851e30220bceec6807",
+    "sourcePath": "assets/web/screens/triage-release.webp",
+    "sourceUrl": "https://raw.githubusercontent.com/abh2050/enterprise-ai-control-plane/015f0b97cc5eac907eaa7b851e30220bceec6807/assets/web/screens/triage-release.webp",
+    "rights": "Original project artifact by Abhishek Shah; reused for the owner’s portfolio. No standalone repository asset license found.",
+    "attribution": "Source: Abhishek Shah / enterprise-ai-control-plane",
+    "alt": "Release screen listing each gate with its threshold, observed value, and result, and the decision to withhold.",
+    "caption": "Application screenshot of the recorded release decision. The candidate model passed 5 of 10 gates."
+  },
+  {
+    "id": "cp-system",
+    "project": "enterprise-ai-control-plane",
+    "sourceRepository": "enterprise-ai-control-plane",
+    "sourceSha": "015f0b97cc5eac907eaa7b851e30220bceec6807",
+    "sourcePath": "docs/diagrams/01_system_overview.png",
+    "sourceUrl": "https://raw.githubusercontent.com/abh2050/enterprise-ai-control-plane/015f0b97cc5eac907eaa7b851e30220bceec6807/docs/diagrams/01_system_overview.png",
+    "rights": "Original project artifact by Abhishek Shah; reused for the owner’s portfolio. No standalone repository asset license found.",
+    "attribution": "Source: Abhishek Shah / enterprise-ai-control-plane",
+    "alt": "Google Cloud architecture with an identity proxy, Cloud Run service and jobs, Firestore, BigQuery, and Vertex AI.",
+    "caption": "System overview of the recorded Google Cloud deployment, which has since been torn down."
+  },
+  {
     "id": "rag-system",
     "project": "enterprise-rag-aws",
     "sourceRepository": "enterprise-rag-aws",
     "sourceSha": "e7a4f5b08c35ffa666e4c1d45b47208c6a96462a",
     "sourcePath": "docs/diagrams/01-system-overview.drawio.png",
     "sourceUrl": "https://raw.githubusercontent.com/abh2050/enterprise-rag-aws/e7a4f5b08c35ffa666e4c1d45b47208c6a96462a/docs/diagrams/01-system-overview.drawio.png",
-    "rights": "Original project artifact by Abhishek Shah; reused for the owner\u2019s portfolio under this task authorization. No standalone repository asset license found.",
+    "rights": "Original project artifact by Abhishek Shah; reused for the owner’s portfolio under this task authorization. No standalone repository asset license found.",
     "attribution": "Source: Abhishek Shah / enterprise-rag-aws",
     "alt": "AWS architecture connecting private application services, retrieval, and document ingestion.",
     "caption": "System overview of the recorded AWS dev deployment. The deployment has since been torn down."
@@ -18,7 +90,7 @@
     "sourceSha": "e7a4f5b08c35ffa666e4c1d45b47208c6a96462a",
     "sourcePath": "docs/diagrams/05-authorization-enforcement.drawio.png",
     "sourceUrl": "https://raw.githubusercontent.com/abh2050/enterprise-rag-aws/e7a4f5b08c35ffa666e4c1d45b47208c6a96462a/docs/diagrams/05-authorization-enforcement.drawio.png",
-    "rights": "Original project artifact by Abhishek Shah; reused for the owner\u2019s portfolio under this task authorization. No standalone repository asset license found.",
+    "rights": "Original project artifact by Abhishek Shah; reused for the owner’s portfolio under this task authorization. No standalone repository asset license found.",
     "attribution": "Source: Abhishek Shah / enterprise-rag-aws",
     "alt": "Authorization checks across retrieval, cache, conversation history, and citations.",
     "caption": "Authorization is checked at each evidence use, including cached answers and citation access."
@@ -30,8 +102,8 @@
     "sourceSha": "a635a3f71abf2416b08cb1a7b9fc669f8dca16a3",
     "sourcePath": "docs/screenshots/01-label-gate-keyboard-first.png",
     "sourceUrl": "https://raw.githubusercontent.com/abh2050/yieldloop-wafer-triage-with-HIL/a635a3f71abf2416b08cb1a7b9fc669f8dca16a3/docs/screenshots/01-label-gate-keyboard-first.png",
-    "rights": "Apache-2.0 repository; LICENSE retained in public/attributions. Owner-authored screenshot/diagram. Screenshot contains WM811K-derived wafer visualizations. Dataset rights are distinct from the code license; reproduced here as the owner\u2019s documented research figure, not a dataset redistribution.",
-    "attribution": "Source: Abhishek Shah / yieldloop-wafer-triage-with-HIL \u00b7 WM811K wafer maps (Wu, Jang & Chen; dataset distributed by Qingyi on Kaggle).",
+    "rights": "Apache-2.0 repository; LICENSE retained in public/attributions. Owner-authored screenshot/diagram. Screenshot contains WM811K-derived wafer visualizations. Dataset rights are distinct from the code license; reproduced here as the owner’s documented research figure, not a dataset redistribution.",
+    "attribution": "Source: Abhishek Shah / yieldloop-wafer-triage-with-HIL · WM811K wafer maps (Wu, Jang & Chen; dataset distributed by Qingyi on Kaggle).",
     "alt": "YieldLoop label gate with wafer maps and keyboard-first labeling controls.",
     "caption": "Actual review-console screenshot. Labels are collected without displaying model predictions."
   },
@@ -54,8 +126,8 @@
     "sourceSha": "84d9fc9c21e82f36634d0e27062590e2b6fdb565",
     "sourcePath": "docs/screenshots/01-summary-and-verdicts.png",
     "sourceUrl": "https://raw.githubusercontent.com/abh2050/edge-ai-inspection-gates/84d9fc9c21e82f36634d0e27062590e2b6fdb565/docs/screenshots/01-summary-and-verdicts.png",
-    "rights": "Original project artifact by Abhishek Shah; reused for the owner\u2019s portfolio under this task authorization. No standalone repository asset license found. Selected dashboard screenshots contain metrics, not MVTec sample photographs. MVTec AD evaluation data is CC BY-NC-SA 4.0; no trained weights or dataset images redistributed.",
-    "attribution": "Source: Abhishek Shah / edge-ai-inspection-gates \u00b7 Research evaluated on MVTec AD (CC BY-NC-SA 4.0).",
+    "rights": "Original project artifact by Abhishek Shah; reused for the owner’s portfolio under this task authorization. No standalone repository asset license found. Selected dashboard screenshots contain metrics, not MVTec sample photographs. MVTec AD evaluation data is CC BY-NC-SA 4.0; no trained weights or dataset images redistributed.",
+    "attribution": "Source: Abhishek Shah / edge-ai-inspection-gates · Research evaluated on MVTec AD (CC BY-NC-SA 4.0).",
     "alt": "Edge inspection evidence dashboard showing measured results and qualification verdicts.",
     "caption": "Recorded research dashboard, not a running inspection station. Commercial qualification remains refused."
   },
@@ -66,8 +138,8 @@
     "sourceSha": "84d9fc9c21e82f36634d0e27062590e2b6fdb565",
     "sourcePath": "docs/screenshots/02-gate-chain-and-sustained-latency.png",
     "sourceUrl": "https://raw.githubusercontent.com/abh2050/edge-ai-inspection-gates/84d9fc9c21e82f36634d0e27062590e2b6fdb565/docs/screenshots/02-gate-chain-and-sustained-latency.png",
-    "rights": "Original project artifact by Abhishek Shah; reused for the owner\u2019s portfolio under this task authorization. No standalone repository asset license found. Selected dashboard screenshots contain metrics, not MVTec sample photographs. MVTec AD evaluation data is CC BY-NC-SA 4.0; no trained weights or dataset images redistributed.",
-    "attribution": "Source: Abhishek Shah / edge-ai-inspection-gates \u00b7 Research evaluated on MVTec AD (CC BY-NC-SA 4.0).",
+    "rights": "Original project artifact by Abhishek Shah; reused for the owner’s portfolio under this task authorization. No standalone repository asset license found. Selected dashboard screenshots contain metrics, not MVTec sample photographs. MVTec AD evaluation data is CC BY-NC-SA 4.0; no trained weights or dataset images redistributed.",
+    "attribution": "Source: Abhishek Shah / edge-ai-inspection-gates · Research evaluated on MVTec AD (CC BY-NC-SA 4.0).",
     "alt": "Evidence gate chain and measured latency across the sustained run.",
     "caption": "Sustained latency covers model processing on decoded images; camera, transport, and actuation are excluded."
   },
@@ -102,7 +174,7 @@
     "sourceSha": "cebf685a09eda62890d7af809bb02ab0e1e82721",
     "sourcePath": "docs/diagrams/architecture.visual-check.1440x900.light.png",
     "sourceUrl": "https://raw.githubusercontent.com/abh2050/fault-triage-ai/cebf685a09eda62890d7af809bb02ab0e1e82721/docs/diagrams/architecture.visual-check.1440x900.light.png",
-    "rights": "Original project artifact by Abhishek Shah; reused for the owner\u2019s portfolio under this task authorization. No standalone repository asset license found. Original architecture illustration; third-party Tennessee Eastman paper flowsheet is deliberately not imported.",
+    "rights": "Original project artifact by Abhishek Shah; reused for the owner’s portfolio under this task authorization. No standalone repository asset license found. Original architecture illustration; third-party Tennessee Eastman paper flowsheet is deliberately not imported.",
     "attribution": "Source: Abhishek Shah / fault-triage-ai",
     "alt": "Fault-triage architecture separating deterministic measurement, agent interpretation, and results presentation.",
     "caption": "Repository architecture illustration. Inputs are Tennessee Eastman process simulation data."
@@ -114,7 +186,7 @@
     "sourceSha": "cebf685a09eda62890d7af809bb02ab0e1e82721",
     "sourcePath": "docs/diagrams/workflow.visual-check.1440x900.light.png",
     "sourceUrl": "https://raw.githubusercontent.com/abh2050/fault-triage-ai/cebf685a09eda62890d7af809bb02ab0e1e82721/docs/diagrams/workflow.visual-check.1440x900.light.png",
-    "rights": "Original project artifact by Abhishek Shah; reused for the owner\u2019s portfolio under this task authorization. No standalone repository asset license found. Original architecture illustration; third-party Tennessee Eastman paper flowsheet is deliberately not imported.",
+    "rights": "Original project artifact by Abhishek Shah; reused for the owner’s portfolio under this task authorization. No standalone repository asset license found. Original architecture illustration; third-party Tennessee Eastman paper flowsheet is deliberately not imported.",
     "attribution": "Source: Abhishek Shah / fault-triage-ai",
     "alt": "Fault-triage workflow from evidence tools through investigation and report validation.",
     "caption": "The agent workflow consumes deterministic measurements and publishes inspectable incident records."
@@ -126,7 +198,7 @@
     "sourceSha": "33771f9271cb4110e049dbc50189c3902799fe64",
     "sourcePath": "results/plots/accuracy_comparison.png",
     "sourceUrl": "https://raw.githubusercontent.com/abh2050/mlx-sft-pubmedqa/33771f9271cb4110e049dbc50189c3902799fe64/results/plots/accuracy_comparison.png",
-    "rights": "Original project artifact by Abhishek Shah; reused for the owner\u2019s portfolio under this task authorization. No standalone repository asset license found.",
+    "rights": "Original project artifact by Abhishek Shah; reused for the owner’s portfolio under this task authorization. No standalone repository asset license found.",
     "attribution": "Source: Abhishek Shah / mlx-sft-pubmedqa",
     "alt": "Test accuracy comparison for base and two LoRA configurations on PubMedQA.",
     "caption": "Recorded test accuracy on 150 examples. Single seed; the maybe class remains unlearned."
@@ -138,7 +210,7 @@
     "sourceSha": "33771f9271cb4110e049dbc50189c3902799fe64",
     "sourcePath": "results/plots/checkpoint_accuracy_vs_loss.png",
     "sourceUrl": "https://raw.githubusercontent.com/abh2050/mlx-sft-pubmedqa/33771f9271cb4110e049dbc50189c3902799fe64/results/plots/checkpoint_accuracy_vs_loss.png",
-    "rights": "Original project artifact by Abhishek Shah; reused for the owner\u2019s portfolio under this task authorization. No standalone repository asset license found.",
+    "rights": "Original project artifact by Abhishek Shah; reused for the owner’s portfolio under this task authorization. No standalone repository asset license found.",
     "attribution": "Source: Abhishek Shah / mlx-sft-pubmedqa",
     "alt": "Validation task accuracy and loss across saved LoRA checkpoints.",
     "caption": "Checkpoint analysis uses the validation split, not the held-out test split. Small-sample variation limits conclusions."
